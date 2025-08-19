@@ -1,0 +1,30 @@
+# driver-cc.yaml
+name: CC
+driverClass: io.openmessaging.benchmark.driver.kafka.KafkaBenchmarkDriver
+
+# Kafka client-specific configuration
+replicationFactor: 3
+
+topicConfig: |
+  retention.ms=25200000
+
+commonConfig: |
+  bootstrap.servers=lkc-g01pdr-ap8m5end.us-east-1.aws.accesspoint.glb.confluent.cloud:9092
+  security.protocol=SASL_SSL
+  sasl.mechanism=PLAIN
+  sasl.jaas.config=org.apache.kafka.common.security.plain.PlainLoginModule required username="NGC6MQY44H53MRJD" password="cfltAHwuQYanRhafqYpxLf9nA6JOTt1u29f2kqhDWnq1X5LOfPimPXRwvOhGJGaQ";
+
+producerConfig: |
+  acks=all
+  linger.ms=100
+  batch.size=1048576
+  buffer.memory=524288000
+  partitioner.adaptive.partitioning.enable=false
+  metadata.max.age.ms=60000
+  enable.idempotence=false
+
+consumerConfig: |
+  auto.offset.reset=earliest
+  enable.auto.commit=true
+  max.partition.fetch.bytes=8388608
+  metadata.max.age.ms=60000

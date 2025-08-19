@@ -1,0 +1,20 @@
+#workload-freight.yaml
+name: 1-topic-40-partition-150MBps
+
+topics: 1
+partitionsPerTopic: 10
+messageSize: 1024
+useRandomizedPayloads: true
+randomBytesRatio: 0.5
+randomizedPayloadPoolSize: 1000
+
+subscriptionsPerTopic: 1
+consumerPerSubscription: 1
+producersPerTopic: 1
+
+# 150000 x 1024B =~ 150 MB/s
+producerRate: 150000
+
+testDurationMinutes: 30
+consumerBacklogSizeGB: 0
+warmupDurationMinutes: 2
